@@ -1,0 +1,29 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: bot
+      - uses: dtolnay/rust-toolchain@stable
+      - name: build
+        run: |
+          cd bot
+          cargo build --release --bin logos
+      - name: package
+        run: |
+          cd bot
+          cp target/release/logos logos-linux-x86_64
+          sha256sum logos-linux-x86_64 > logos-linux-x86_64.sha256
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            bot/logos-linux-x86_64
+            bot/logos-linux-x86_64.sha256
