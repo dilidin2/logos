@@ -504,6 +504,37 @@ fn parse_validated(config: &Value) -> Result<Config, ConfigError> {
     })
 }
 
+/// Written once on first run so the config file exists and is editable.
+const DEFAULT_YAML: &str = r##"asr:
+  model_path: models/nemotron-3.5-asr-streaming-0.6b.q8_0.gguf
+  language: it
+  chunk_size_ms: 160
+audio:
+  device: default
+  sample_rate: 16000
+overlay:
+  host: 127.0.0.1
+  port: 8765
+  window_size: 5
+  font_family: "Inter, sans-serif"
+  font_size_px: 42
+  color: "#ffffff"
+  highlight_color: "#ffd93d"
+  dim_step: 0.25
+  hide_after_seconds: 2
+  show_keyword_triggers: true
+keywords:
+  cooldown_seconds: 3
+  fuzzy_distance: 2
+  triggers: []
+plugins:
+  obs:
+    enabled: false
+    host: 127.0.0.1
+    port: 4455
+    password: ""
+"##;
+
 /// Load and validate the YAML config, failing fast on any problem.
 ///
 /// `path` is the config file (XDG location by default, see `xdg.rs`);
@@ -514,11 +545,11 @@ pub fn load_config(
     data_dir: &std::path::Path,
 ) -> Result<Config, ConfigError> {
     if !path.exists() {
-        return Err(ConfigError(format!(
-            "Config file not found: {}. Copy the example config (config/logos_config.yaml.example in the logos-rust repo) to {} and edit it.",
-            path.display(),
-            path.display()
-        )));
+        // First run: write a default config so the file exists and is editable.
+        if let Some(parent) = path.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        let _ = std::fs::write(path, DEFAULT_YAML);
     }
     let text = std::fs::read_to_string(path)
         .map_err(|e| ConfigError(format!("Config file not readable: {}: {e}", path.display())))?;
