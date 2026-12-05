@@ -1,0 +1,80 @@
+:root {
+  /* Overwritten at load time by the embedded config. */
+  --font-family: Inter, sans-serif;
+  --font-size: 42px;
+  --color: #ffffff;
+  --highlight-color: #ffd93d;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+}
+/* Full-width viewport; the track inside is translated so the newest
+   word sits at the horizontal center. */
+#words {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  transition: opacity 600ms ease;
+}
+#words.hidden {
+  opacity: 0;
+}
+#track {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  will-change: transform;
+  transition: transform 300ms ease;
+}
+.word {
+  color: var(--color);
+  opacity: 1;
+  margin-right: 0.35em;
+  transition: opacity 300ms ease;
+  will-change: opacity;
+}
+.word.latest {
+  color: var(--highlight-color);
+}
+#badges {
+  position: fixed;
+  top: 18px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+.badge {
+  font-family: var(--font-family);
+  font-size: calc(var(--font-size) * 0.45);
+  font-weight: 600;
+  color: #000;
+  background: var(--highlight-color);
+  border-radius: 999px;
+  padding: 6px 16px;
+  opacity: 1;
+  animation: badge-life 2.2s ease forwards;
+}
+@keyframes badge-life {
+  0%   { opacity: 0; transform: translateY(-8px); }
+  12%  { opacity: 1; transform: translateY(0); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}

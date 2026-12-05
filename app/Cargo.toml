@@ -1,0 +1,31 @@
+[package]
+name = "logos"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "logos"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "process", "io-util", "sync", "signal"] }
+axum = { version = "0.8", features = ["ws"] }
+cpal = "0.15"
+tokio-tungstenite = "0.26"
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+tracing-appender = "0.2"
+thiserror = "2"
+anyhow = "1"
+hound = "3"
+bytes = "1"
+flume = "0.11"
+obws = "0.15"
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"

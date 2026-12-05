@@ -1,0 +1,15 @@
+{"case": "normalize_0", "text": "  Hello   WORLD  ", "expected": "hello world"}
+{"case": "normalize_1", "text": "", "expected": ""}
+{"case": "normalize_2", "text": "   ", "expected": ""}
+{"case": "normalize_3", "text": "tab\there\nand\nnewline", "expected": "tab here and newline"}
+{"case": "normalize_4", "text": "càffè", "expected": "càffè"}
+{"case": "normalize_5", "text": "İstanbul", "expected": "i̇stanbul"}
+{"case": "normalize_6", "text": "KELVIN K", "expected": "kelvin k"}
+{"case": "normalize_7", "text": "STRASSE", "expected": "strasse"}
+{"case": "normalize_8", "text": "a b  c", "expected": "a b c"}
+{"case": "normalize_9", "text": "zero​width", "expected": "zero​width"}
+{"case": "normalize_10", "text": "digits ١٢٣", "expected": "digits ١٢٣"}
+{"case": "normalize_11", "text": "emoji 🚀 here", "expected": "emoji 🚀 here"}
+{"case": "normalize_12", "text": "MIXED Case and UPPER", "expected": "mixed case and upper"}
+{"case": "normalize_13", "text": "ß ß lower stays", "expected": "ß ß lower stays"}
+{"case": "normalize_14", "text": "a\rb\tc", "expected": "a b c"}

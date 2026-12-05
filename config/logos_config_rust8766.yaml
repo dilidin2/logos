@@ -1,0 +1,39 @@
+# Parallel-run config: Rust app on port 8766 next to the Python app on
+# 8765 (ADR-007). Same values as the production config except:
+# - port 8766 (no conflict with the Python app)
+# - absolute model_path (the Rust app resolves relative paths against
+#   the XDG data dir, where the model is not installed)
+# - triggers empty: the Python app keeps the keyword triggers so both
+#   apps never dispatch the same OBS action at once (double-toggle of a
+#   source would cancel out).
+asr:
+  model_path: /home/matteo/logos/models/nemotron-3.5-asr-streaming-0.6b.q8_0.gguf
+  language: it
+  chunk_size_ms: 160
+
+audio:
+  device: default
+  sample_rate: 16000
+
+overlay:
+  host: 127.0.0.1
+  port: 8766
+  window_size: 5
+  font_family: "Inter, sans-serif"
+  font_size_px: 42
+  color: "#ffffff"
+  highlight_color: "#ffd93d"
+  dim_step: 0.25
+  hide_after_seconds: 2
+  show_keyword_triggers: true
+
+keywords:
+  cooldown_seconds: 3
+  triggers: []
+
+plugins:
+  obs:
+    enabled: true
+    host: 127.0.0.1
+    port: 4455
+    password: ""

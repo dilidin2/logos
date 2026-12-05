@@ -1,0 +1,28 @@
+# WAV harness test config — shared by the Python and the Rust runs.
+# Same values in both => same inputs to the same model.
+asr:
+  model_path: /home/matteo/logos/models/nemotron-3.5-asr-streaming-0.6b.q8_0.gguf
+  language: en
+  chunk_size_ms: 160
+
+audio:
+  device: default
+  sample_rate: 16000
+
+overlay:
+  host: 127.0.0.1
+  port: 8765
+  window_size: 5
+  font_family: "Inter, sans-serif"
+  font_size_px: 42
+  color: "#ffffff"
+  highlight_color: "#ffd93d"
+  dim_step: 0.25
+  hide_after_seconds: 2
+  show_keyword_triggers: true
+
+keywords:
+  cooldown_seconds: 3
+  triggers: []
+
+plugins: {}
